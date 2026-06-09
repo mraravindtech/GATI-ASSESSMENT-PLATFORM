@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA TECH INNOVATORS Assessment Platform</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6fa;
+    color:#1e293b;
+    min-height:100vh;
+}
+
+.topbar{
+    background:#0C2D6B;
+    color:white;
+    height:60px;
+    display:flex;
+    align-items:center;
+    padding:0 24px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:18px;
+    font-weight:700;
+}
+
+.logo-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#38bdf8;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 15px;
+}
+
+.hero{
+    background:white;
+    border-radius:20px;
+    padding:50px 30px;
+    text-align:center;
+    border:1px solid #e2e8f0;
+    margin-bottom:25px;
+}
+
+.hero-icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#e0ecff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+.hero-icon i{
+    font-size:40px;
+    color:#1A56DB;
+}
+
+.hero h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#64748b;
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.info-card{
+    background:white;
+    border-radius:14px;
+    border:1px solid #e2e8f0;
+    padding:20px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.info-card i{
+    font-size:28px;
+    color:#1A56DB;
+}
+
+.info-card h4{
+    font-size:13px;
+    color:#94a3b8;
+    margin-bottom:5px;
+    text-transform:uppercase;
+}
+
+.info-card p{
+    font-size:15px;
+    font-weight:600;
+}
+
+.instructions{
+    background:white;
+    border-radius:16px;
+    border:1px solid #e2e8f0;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.instructions h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+.instructions ul{
+    padding-left:20px;
+}
+
+.instructions li{
+    margin-bottom:12px;
+    line-height:1.6;
+    color:#475569;
+}
+
+.form-card{
+    background:white;
+    border-radius:16px;
+    border:1px solid #e2e8f0;
+    padding:30px;
+}
+
+.label{
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    color:#64748b;
+    margin-bottom:8px;
+}
+
+.input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1.5px solid #cbd5e1;
+    margin-bottom:18px;
+    font-size:15px;
+}
+
+.input:focus{
+    outline:none;
+    border-color:#1A56DB;
+}
+
+.start-btn{
+    width:100%;
+    border:none;
+    background:#1A56DB;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.start-btn:hover{
+    background:#1447B7;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+@media(max-width:768px){
+
+.hero{
+    padding:35px 20px;
+}
+
+.hero h1{
+    font-size:24px;
+}
+
+.instructions,
+.form-card{
+    padding:20px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">
+        <div class="logo-dot"></div>
+        GA TECH INNOVATORS
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="hero-icon">
+            <i class="ti ti-clipboard-check"></i>
+        </div>
+
+        <h1>Assessment Platform</h1>
+
+        <p>
+            Welcome to the official assessment portal. Please read all instructions carefully before beginning. Your responses will be recorded and submitted automatically upon completion or when the allotted time expires.
+        </p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <i class="ti ti-list-numbers"></i>
+            <div>
+                <h4>Questions</h4>
+                <p>30 Multiple Choice Questions</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <i class="ti ti-clock"></i>
+            <div>
+                <h4>Duration</h4>
+                <p>15 Minutes</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <i class="ti ti-device-laptop"></i>
+            <div>
+                <h4>Mode</h4>
+                <p>Online Assessment</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <i class="ti ti-checkup-list"></i>
+            <div>
+                <h4>Submission</h4>
+                <p>Manual & Automatic</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="instructions">
+
+        <h2>General Instructions</h2>
+
+        <ul>
+            <li>Read each question carefully before selecting an answer.</li>
+            <li>The assessment contains 30 multiple-choice questions.</li>
+            <li>The total duration of the assessment is 15 minutes.</li>
+            <li>The timer will begin immediately after clicking the Start Assessment button.</li>
+            <li>You may navigate between questions at any time during the assessment.</li>
+            <li>Ensure a stable internet connection throughout the assessment.</li>
+            <li>Do not refresh or close the browser window while the assessment is in progress.</li>
+            <li>The assessment will automatically submit when the timer reaches zero.</li>
+            <li>You may submit the assessment manually before the time limit expires.</li>
+            <li>Your name and result will be recorded upon submission.</li>
+        </ul>
+
+    </div>
+
+    
+
+</div>
+
+<div class="footer">
+    © 2026 GA TECH INNOVATORS • Assessment Platform
+</div>
+
+</body>
+</html>

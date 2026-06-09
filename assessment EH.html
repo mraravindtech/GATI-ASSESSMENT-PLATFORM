@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GATI — Ethical Hacking Final Assessment</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F4F6FA;color:#1a1a2e;min-height:100vh}
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:#0C2D6B;color:#fff;padding:0 28px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:.02em;color:#fff}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:#4FC3F7}
+.topbar-spacer{flex:1}
+.topbar-tag{font-size:11px;color:#90CAF9;background:rgba(144,202,249,.15);padding:4px 10px;border-radius:20px;border:1px solid rgba(144,202,249,.25)}
+
+/* PAGE BODY */
+.page{flex:1;padding:32px 20px;display:flex;flex-direction:column;align-items:center}
+.page-wide{flex:1;padding:24px 20px;max-width:900px;margin:0 auto;width:100%}
+
+/* HERO */
+.hero{background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:36px 28px;text-align:center;width:100%;max-width:520px;margin-bottom:20px}
+.hero-icon-wrap{width:68px;height:68px;border-radius:50%;background:#EBF3FF;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.hero-icon-wrap i{font-size:30px;color:#1A56DB}
+.hero-title{font-size:22px;font-weight:700;color:#0F172A;margin-bottom:8px}
+.hero-sub{font-size:14px;color:#64748B;line-height:1.6}
+
+/* INFO CHIPS */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%;max-width:520px;margin-bottom:20px}
+.chip{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.chip i{font-size:20px;color:#1A56DB}
+.chip-lbl{font-size:11px;color:#94A3B8;margin-bottom:2px}
+.chip-val{font-size:13px;font-weight:600;color:#0F172A}
+
+/* FORM CARD */
+.form-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;width:100%;max-width:520px}
+.field-lbl{font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.field-input{width:100%;padding:11px 14px;font-size:15px;border-radius:8px;border:1.5px solid #E2E8F0;background:#F8FAFC;color:#0F172A;outline:none;transition:border-color .2s}
+.field-input:focus{border-color:#1A56DB;background:#fff}
+.field-group{margin-bottom:16px}
+.field-error{font-size:12px;color:#DC2626;margin-top:5px;display:none}
+.notice{background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:18px}
+.notice i{font-size:16px;color:#C2410C;flex-shrink:0;margin-top:1px}
+.notice p{font-size:13px;color:#9A3412;line-height:1.5}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;border:1.5px solid #CBD5E1;background:transparent;cursor:pointer;font-size:14px;font-weight:600;color:#334155;transition:all .15s;width:100%}
+.btn:hover{background:#F1F5F9}
+.btn-primary{background:#1A56DB;color:#fff;border-color:#1A56DB}
+.btn-primary:hover{background:#1447B7;border-color:#1447B7}
+.btn-danger{background:#DC2626;color:#fff;border-color:#DC2626}
+.btn-danger:hover{background:#B91C1C}
+.btn-ghost{border:none;background:transparent;color:#64748B;font-size:13px;font-weight:500;cursor:pointer;padding:8px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{background:#F1F5F9;color:#0F172A}
+.btn-sm{padding:8px 14px;font-size:13px;width:auto}
+.btn-outline{background:#fff;border:1.5px solid #CBD5E1;color:#334155}
+.btn-outline:hover{border-color:#1A56DB;color:#1A56DB}
+
+/* TEST SCREEN */
+.test-header{background:#fff;border-bottom:1px solid #E2E8F0;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-shrink:0}
+.test-student{font-size:14px;font-weight:600;color:#0F172A}
+.test-student span{font-size:12px;font-weight:400;color:#64748B;margin-left:6px}
+.timer-pill{background:#EBF3FF;color:#1447B7;font-size:15px;font-weight:700;padding:6px 16px;border-radius:20px;display:flex;align-items:center;gap:7px;margin-left:auto}
+.timer-pill i{font-size:15px}
+.timer-pill.warn{background:#FFF7ED;color:#C2410C}
+.timer-pill.danger{background:#FEF2F2;color:#DC2626}
+.prog-bar{height:3px;background:#E2E8F0;flex-shrink:0}
+.prog-fill{height:3px;background:#1A56DB;transition:width .4s ease}
+
+.q-body{flex:1;padding:24px;max-width:760px;width:100%;margin:0 auto}
+.dot-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;padding:14px;background:#fff;border:1px solid #E2E8F0;border-radius:10px}
+.dot{width:30px;height:30px;border-radius:50%;background:#F1F5F9;border:1.5px solid #CBD5E1;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#64748B;transition:all .15s}
+.dot:hover{border-color:#1A56DB;color:#1A56DB}
+.dot.answered{background:#DCFCE7;border-color:#16A34A;color:#15803D}
+.dot.cur{background:#EBF3FF;border-color:#1A56DB;color:#1A56DB}
+.dot.answered.cur{background:#DCFCE7;border-color:#1A56DB}
+
+.q-card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:24px;margin-bottom:16px}
+.q-meta{font-size:12px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.q-text{font-size:16px;font-weight:600;color:#0F172A;line-height:1.65;margin-bottom:20px}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;border-radius:8px;border:1.5px solid #E2E8F0;margin-bottom:8px;cursor:pointer;background:#F8FAFC;transition:all .15s}
+.opt:hover{border-color:#93C5FD;background:#EFF6FF}
+.opt.selected{border-color:#1A56DB;background:#EBF3FF}
+.opt-ltr{width:28px;height:28px;border-radius:50%;border:1.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:#64748B;background:#fff}
+.opt.selected .opt-ltr{background:#1A56DB;border-color:#1A56DB;color:#fff}
+.opt-txt{font-size:14px;line-height:1.5;padding-top:3px;color:#334155}
+.opt.selected .opt-txt{color:#1E40AF;font-weight:500}
+
+.nav-bar{background:#fff;border-top:1px solid #E2E8F0;padding:14px 24px;display:flex;gap:10px;flex-shrink:0;max-width:760px;width:100%;margin:0 auto;align-self:center}
+
+/* DONE SCREEN */
+.done-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:44px 32px;text-align:center;max-width:480px;width:100%;margin:0 auto}
+.done-icon{width:76px;height:76px;border-radius:50%;background:#DCFCE7;display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
+.done-icon i{font-size:34px;color:#16A34A}
+.done-title{font-size:22px;font-weight:700;color:#0F172A;margin-bottom:8px}
+.done-sub{font-size:14px;color:#64748B;line-height:1.6;margin-bottom:24px}
+.done-meta{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 20px;text-align:left;margin-bottom:24px}
+.done-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.done-row:not(:last-child){border-bottom:1px solid #F1F5F9}
+.done-row-lbl{color:#64748B}
+.done-row-val{font-weight:600;color:#0F172A}
+
+/* ADMIN LOGIN */
+.admin-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:32px;max-width:400px;width:100%;margin:0 auto}
+.admin-eyebrow{background:#EBF3FF;color:#1447B7;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid #BFDBFE;display:inline-flex;align-items:center;gap:6px;margin-bottom:18px}
+.admin-title{font-size:20px;font-weight:700;color:#0F172A;margin-bottom:6px}
+.admin-sub{font-size:13px;color:#64748B;margin-bottom:22px;line-height:1.5}
+
+/* ADMIN DASHBOARD */
+.dash-top{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.dash-title{font-size:18px;font-weight:700;color:#0F172A}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px 18px}
+.stat-lbl{font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.stat-val{font-size:26px;font-weight:700;color:#0F172A}
+.stat-val.green{color:#16A34A}
+.stat-val.red{color:#DC2626}
+.stat-val.blue{color:#1A56DB}
+
+.tbl-card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:580px}
+thead{background:#F8FAFC}
+th{text-align:left;padding:11px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B;border-bottom:1px solid #E2E8F0}
+td{padding:12px 14px;border-bottom:1px solid #F1F5F9;color:#334155;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#F8FAFC}
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.badge-pass{background:#DCFCE7;color:#15803D}
+.badge-fail{background:#FEE2E2;color:#B91C1C}
+
+.empty-state{text-align:center;padding:48px 24px;color:#94A3B8}
+.empty-state i{font-size:40px;display:block;margin-bottom:12px}
+.empty-state p{font-size:14px}
+
+/* SAVING OVERLAY */
+.saving-overlay{position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:14px;z-index:10}
+.saving-overlay p{font-size:14px;font-weight:500;color:#1A56DB}
+.spinner{width:32px;height:32px;border:3px solid #BFDBFE;border-top-color:#1A56DB;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .topbar{padding:0 16px;height:50px}
+  .brand{font-size:14px}
+  .topbar-tag{display:none}
+  .page{padding:16px 12px}
+  .hero{padding:24px 18px}
+  .q-body{padding:14px}
+  .q-card{padding:18px}
+  .nav-bar{padding:12px 14px}
+  .test-header{padding:12px 16px}
+  .done-card{padding:28px 18px}
+  .admin-card{padding:22px 16px}
+  .page-wide{padding:16px 12px}
+  .dash-top{gap:8px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ───── SCREEN: LOGIN ───── -->
+<div id="s-login" class="screen active">
+  <div class="topbar">
+    <div class="brand"><div class="brand-dot"></div>GATI</div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-tag">GATI Assessment Platform</div>
+  </div>
+  <div class="page">
+    <div class="hero">
+      <div class="hero-icon-wrap"><i class="ti ti-clipboard-text"></i></div>
+      <div class="hero-title">Ethical Hacking Final Assessment</div>
+      
+    </div>
+    <div class="chips">
+      <div class="chip"><i class="ti ti-list-numbers"></i><div><div class="chip-lbl">Questions</div><div class="chip-val">30 MCQ</div></div></div>
+      <div class="chip"><i class="ti ti-clock"></i><div><div class="chip-lbl">Duration</div><div class="chip-val">15 minutes</div></div></div>
+      <div class="chip"><i class="ti ti-device-laptop"></i><div><div class="chip-lbl">Format</div><div class="chip-val">Online</div></div></div>
+      <div class="chip"><i class="ti ti-shield-check"></i><div><div class="chip-lbl">Pass mark</div><div class="chip-val">60%</div></div></div>
+    </div>
+    <div class="form-card">
+      <div class="field-group">
+        <div class="field-lbl">Full name</div>
+        <input class="field-input" id="inp-name" type="text" placeholder="Enter your full name" autocomplete="off"/>
+        <div class="field-error" id="err-name">Please enter your name to continue.</div>
+      </div>
+      <div class="field-group">
+        <div class="field-lbl">Student ID <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#94A3B8">(optional)</span></div>
+        <input class="field-input" id="inp-id" type="text" placeholder="e.g. STU-2024-001" autocomplete="off"/>
+      </div>
+      <div class="notice">
+        <i class="ti ti-alert-triangle"></i>
+        <p>The timer starts the moment you click "Begin assessment". You cannot pause or retake the test.</p>
+      </div>
+      <button class="btn btn-primary" onclick="beginTest()"><i class="ti ti-player-play"></i> Begin assessment</button>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn-ghost" onclick="showAdminLogin()"><i class="ti ti-lock"></i> Admin portal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── SCREEN: TEST ───── -->
+<div id="s-test" class="screen">
+  <div class="test-header">
+    <div>
+      <div class="test-student" id="t-name"></div>
+      <div style="font-size:11px;color:#94A3B8;margin-top:1px" id="t-id"></div>
+    </div>
+    <div class="timer-pill" id="timer-pill"><i class="ti ti-clock"></i><span id="timer-txt">15:00</span></div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div style="flex:1;overflow-y:auto">
+    <div class="q-body">
+      <div class="dot-row" id="dot-row"></div>
+      <div class="q-card">
+        <div class="q-meta" id="q-meta">Question 1 of 30</div>
+        <div class="q-text" id="q-text"></div>
+        <div id="q-opts"></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:#fff;border-top:1px solid #E2E8F0;padding:14px 24px;display:flex;gap:10px;flex-shrink:0">
+    <button class="btn btn-outline btn-sm" id="btn-prev" onclick="nav(-1)"><i class="ti ti-arrow-left"></i> Prev</button>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-sm" id="btn-next" onclick="nav(1)">Next <i class="ti ti-arrow-right"></i></button>
+    <button class="btn btn-danger btn-sm" id="btn-finish" onclick="confirmFinish()" style="display:none"><i class="ti ti-check"></i> Submit test</button>
+  </div>
+</div>
+
+<!-- ───── SCREEN: DONE ───── -->
+<div id="s-done" class="screen">
+  <div class="topbar">
+    <div class="brand"><div class="brand-dot"></div>AssessIQ</div>
+  </div>
+  <div class="page">
+    <div class="done-card" id="done-card" style="position:relative">
+      <div class="done-icon"><i class="ti ti-circle-check"></i></div>
+      <div class="done-title" id="done-title">Thank you!</div>
+      <div class="done-sub" id="done-sub">Your assessment has been submitted. The assessment team will review your submission and notify you of the outcome.</div>
+      <div class="done-meta">
+        <div class="done-row"><span class="done-row-lbl">Questions answered</span><span class="done-row-val" id="done-ans"></span></div>
+        <div class="done-row"><span class="done-row-lbl">Time taken</span><span class="done-row-val" id="done-time"></span></div>
+        <div class="done-row" style="border:none"><span class="done-row-lbl">Submission status</span><span class="done-row-val" id="done-status" style="color:#16A34A">Saved ✓</span></div>
+      </div>
+      <p style="font-size:13px;color:#94A3B8;margin-bottom:20px">You may now close this window.</p>
+      <button class="btn btn-outline" onclick="goHome()"><i class="ti ti-home"></i> Return to home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── SCREEN: ADMIN LOGIN ───── -->
+<div id="s-admin-login" class="screen">
+  <div class="topbar">
+    <div class="brand"><div class="brand-dot"></div>AssessIQ</div>
+    <div class="topbar-spacer"></div>
+    <button class="btn-ghost" style="color:#90CAF9" onclick="show('s-login')"><i class="ti ti-arrow-left"></i> Back</button>
+  </div>
+  <div class="page">
+    <div class="admin-card">
+      <div class="admin-eyebrow"><i class="ti ti-shield-lock"></i> Admin portal</div>
+      <div class="admin-title">Administrator login</div>
+      <div class="admin-sub">Results are restricted to authorised personnel only. Enter your credentials to access the dashboard.</div>
+      <div class="field-group">
+        <div class="field-lbl">Username</div>
+        <input class="field-input" id="adm-user" type="text" placeholder="Enter username" autocomplete="off"/>
+      </div>
+      <div class="field-group">
+        <div class="field-lbl">Password</div>
+        <input class="field-input" id="adm-pass" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')adminLogin()"/>
+      </div>
+      <div style="font-size:12px;color:#DC2626;margin-bottom:14px;min-height:18px" id="adm-err"></div>
+      <button class="btn btn-primary" onclick="adminLogin()"><i class="ti ti-login"></i> Sign in to dashboard</button>
+      <p style="font-size:12px;color:#94A3B8;margin-top:14px;text-align:center">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ───── SCREEN: ADMIN DASHBOARD ───── -->
+<div id="s-admin" class="screen">
+  <div class="topbar">
+    <div class="brand"><div class="brand-dot"></div>AssessIQ <span style="font-size:11px;color:#90CAF9;font-weight:400;margin-left:8px">Admin dashboard</span></div>
+    <div class="topbar-spacer"></div>
+    <button class="btn-ghost" style="color:#90CAF9;font-size:13px" onclick="adminLogout()"><i class="ti ti-logout"></i> Sign out</button>
+  </div>
+  <div style="flex:1;overflow-y:auto">
+    <div class="page-wide">
+      <div class="dash-top">
+        <div class="dash-title">Candidate results</div>
+        <div style="flex:1"></div>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button>
+        <button class="btn btn-sm btn-danger" onclick="clearAll()"><i class="ti ti-trash"></i> Clear all</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="tbl-card">
+        <table id="res-table" style="display:none">
+          <thead><tr>
+            <th style="width:20%">Name</th>
+            <th style="width:15%">Student ID</th>
+            <th style="width:12%">Score</th>
+            <th style="width:12%">Percentage</th>
+            <th style="width:12%">Time taken</th>
+            <th style="width:10%">Status</th>
+            <th style="width:19%">Submitted</th>
+          </tr></thead>
+          <tbody id="res-tbody"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state">
+          <i class="ti ti-inbox"></i>
+          <p>No results yet. They will appear here as students complete the assessment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbw5nvqJljB0EdDJWuCr6FrPvZ-xCuuJwnrxFIjjOTViEQdgmktHysvO3s048D-fm0nxYA/exec";
+
+const QS = [
+  {q:"What is Ethical Hacking?",o:["Hacking websites illegally","Hacking with permission to identify vulnerabilities","Creating malware","Stealing passwords"],a:1},
+  {q:"Which of the following is a phase of Ethical Hacking?",o:["Reconnaissance","Manufacturing","Marketing","Accounting"],a:0},
+  {q:"What does OSINT stand for?",o:["Open Source Intelligence","Online Security Internet Tool","Open System Internet Technology","Operational Security Intelligence Network"],a:0},
+  {q:"Which tool is commonly used for network scanning?",o:["Wireshark","Nmap","VLC","Paint"],a:1},
+  {q:"What is the purpose of reconnaissance?",o:["Encrypt files","Gather information about a target","Remove malware","Configure routers"],a:1},
+  {q:"What does VPN stand for?",o:["Virtual Private Network","Verified Public Network","Virtual Public Node","Verified Private Node"],a:0},
+  {q:"Which attack attempts to trick users into revealing sensitive information?",o:["Phishing","Routing","Switching","Bridging"],a:0},
+  {q:"What is Malware?",o:["Security Software","Malicious Software","Network Device","Encryption Method"],a:1},
+  {q:"Which of the following is a type of malware?",o:["Router","Switch","Trojan","VLAN"],a:2},
+  {q:"What is a Trojan?",o:["A hardware device","Malware disguised as legitimate software","A firewall","A network cable"],a:1},
+  {q:"Which tool is commonly used to analyze network traffic?",o:["Wireshark","Chrome","WordPad","Calculator"],a:0},
+  {q:"What is a vulnerability?",o:["A strong security control","A weakness that can be exploited","A type of network cable","A routing protocol"],a:1},
+  {q:"What is the purpose of a firewall?",o:["Increase internet speed","Filter and control network traffic","Store files","Assign IP addresses"],a:1},
+  {q:"What is Social Engineering?",o:["Building networks","Manipulating people to obtain information","Programming websites","Encrypting data"],a:1},
+  {q:"Which attack floods a server with excessive traffic?",o:["SQL Injection","DDoS","Phishing","Brute Force"],a:1},
+  {q:"What does DDoS stand for?",o:["Distributed Denial of Service","Data Delivery of Service","Direct Denial of Security","Distributed Device Operating System"],a:0},
+  {q:"What is Password Cracking?",o:["Creating passwords","Recovering or guessing passwords","Encrypting passwords","Deleting passwords"],a:1},
+  {q:"Which attack tries many password combinations automatically?",o:["Phishing","Brute Force Attack","Sniffing","Spoofing"],a:1},
+  {q:"What is SQL Injection?",o:["A networking protocol","An attack targeting databases through input fields","A firewall rule","A wireless standard"],a:1},
+  {q:"Which tool is popular for web application testing?",o:["Burp Suite","VLC Media Player","Notepad","Paint"],a:0},
+  {q:"What is Packet Sniffing?",o:["Encrypting packets","Capturing and analyzing network traffic","Blocking packets","Compressing packets"],a:1},
+  {q:"What is the purpose of Encryption?",o:["Speed up internet access","Protect data by converting it into unreadable form","Delete files","Increase RAM"],a:1},
+  {q:"Which of the following is considered strong authentication?",o:["Username only","Password only","Multi-Factor Authentication (MFA)","IP Address"],a:2},
+  {q:"What is a Zero-Day Vulnerability?",o:["A vulnerability known and patched for years","A newly discovered vulnerability with no available fix yet","A hardware upgrade","A firewall setting"],a:1},
+  {q:"What is Footprinting?",o:["Cleaning logs","Gathering information about a target organization","Installing software","Creating malware"],a:1},
+  {q:"Which search engine is commonly used for OSINT investigations?",o:["Google","Calculator","Paint","VLC"],a:0},
+  {q:"What is the primary purpose of penetration testing?",o:["Damage systems","Evaluate security by simulating attacks","Increase internet speed","Create malware"],a:1},
+  {q:"Which of the following is an example of Multi-Factor Authentication?",o:["Username only","Password only","Password and OTP","Email Address"],a:2},
+  {q:"What is the purpose of keeping software updated?",o:["Change wallpaper","Fix vulnerabilities and improve security","Increase monitor size","Delete logs"],a:1},
+  {q:"Which of the following is a key rule of Ethical Hacking?",o:["Access systems without permission","Obtain proper authorization before testing","Hide findings from the owner","Delete evidence"],a:1}
+];
+
+const TOTAL = 15 * 60;
+let sName='', sId='', ans=new Array(30).fill(null), curQ=0, timeLeft=TOTAL, timerInt=null, startTs=null;
+let localResults = [];
+try { localResults = JSON.parse(localStorage.getItem('aiq_r') || '[]'); } catch(e) {}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function beginTest() {
+  const n = document.getElementById('inp-name').value.trim();
+  const err = document.getElementById('err-name');
+  if (!n) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  sName = n;
+  sId = document.getElementById('inp-id').value.trim() || '—';
+  ans = new Array(30).fill(null);
+  curQ = 0; timeLeft = TOTAL; startTs = Date.now();
+  buildDots(); renderQ();
+  document.getElementById('t-name').textContent = sName;
+  document.getElementById('t-id').textContent = sId !== '—' ? 'ID: ' + sId : '';
+  show('s-test');
+  startTimer();
+}
+
+function buildDots() {
+  const c = document.getElementById('dot-row'); c.innerHTML = '';
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' cur' : '');
+    d.textContent = i + 1;
+    d.onclick = () => { curQ = i; renderQ(); };
+    c.appendChild(d);
+  }
+}
+
+function updateDots() {
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.className = 'dot' + (ans[i] !== null ? ' answered' : '') + (i === curQ ? ' cur' : '');
+  });
+}
+
+function renderQ() {
+  const q = QS[curQ];
+  document.getElementById('q-meta').textContent = 'Question ' + (curQ + 1) + ' of 30';
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('prog-fill').style.width = Math.round(((curQ + 1) / 30) * 100) + '%';
+  const od = document.getElementById('q-opts'); od.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const d = document.createElement('div');
+    d.className = 'opt' + (ans[curQ] === i ? ' selected' : '');
+    d.innerHTML = `<div class="opt-ltr">${String.fromCharCode(65+i)}</div><div class="opt-txt">${opt}</div>`;
+    d.onclick = () => { ans[curQ] = i; renderQ(); updateDots(); };
+    od.appendChild(d);
+  });
+  document.getElementById('btn-prev').style.display = curQ === 0 ? 'none' : 'inline-flex';
+  const last = curQ === 29;
+  document.getElementById('btn-next').style.display = last ? 'none' : 'inline-flex';
+  document.getElementById('btn-finish').style.display = last ? 'inline-flex' : 'none';
+  updateDots();
+}
+
+function nav(d) { const n = curQ + d; if (n >= 0 && n < 30) { curQ = n; renderQ(); } }
+
+function startTimer() {
+  if (timerInt) clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) { clearInterval(timerInt); finishTest(true); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+  document.getElementById('timer-txt').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  const p = document.getElementById('timer-pill');
+  p.className = 'timer-pill' + (timeLeft <= 60 ? ' danger' : timeLeft <= 300 ? ' warn' : '');
+}
+
+function confirmFinish() {
+  const un = ans.filter(a => a === null).length;
+  if (un > 0 && !confirm(un + ' question(s) unanswered. Submit anyway?')) return;
+  clearInterval(timerInt);
+  finishTest(false);
+}
+
+function finishTest(auto) {
+  clearInterval(timerInt);
+  const score = ans.reduce((acc, a, i) => acc + (a === QS[i].a ? 1 : 0), 0);
+  const pct = Math.round(score / 30 * 100);
+  const elapsed = Math.round((Date.now() - startTs) / 1000);
+  const mm = Math.floor(elapsed / 60), ss = elapsed % 60;
+  const tStr = mm + ':' + (ss < 10 ? '0' : '') + ss;
+  const passed = pct >= 60;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+  const rec = { name: sName, sid: sId, score, pct, time: tStr, status: passed ? 'Pass' : 'Fail', date: dateStr, answered: ans.filter(a => a !== null).length };
+
+  document.getElementById('done-title').textContent = 'Thank you, ' + sName + '!';
+  document.getElementById('done-sub').textContent = auto
+    ? 'Time ran out and your test was automatically submitted. The assessment team will review your submission.'
+    : 'Your assessment has been submitted successfully. The assessment team will review your result.';
+  document.getElementById('done-ans').textContent = rec.answered + ' / 30';
+  document.getElementById('done-time').textContent = tStr;
+  document.getElementById('done-status').textContent = 'Saving…';
+  document.getElementById('done-status').style.color = '#64748B';
+  show('s-done');
+
+  saveToSheet(rec);
+  localResults.push(rec);
+  try { localStorage.setItem('aiq_r', JSON.stringify(localResults)); } catch(e) {}
+}
+
+function saveToSheet(rec) {
+  const payload = { name: rec.name, sid: rec.sid, score: rec.score + '/30', pct: rec.pct + '%', time: rec.time, status: rec.status, date: rec.date };
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    document.getElementById('done-status').textContent = 'Saved ✓';
+    document.getElementById('done-status').style.color = '#16A34A';
+  }).catch(() => {
+    document.getElementById('done-status').textContent = 'Saved locally (offline)';
+    document.getElementById('done-status').style.color = '#C2410C';
+  });
+}
+
+function goHome() {
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-id').value = '';
+  show('s-login');
+}
+
+function showAdminLogin() { show('s-admin-login'); }
+
+function adminLogin() {
+  const u = document.getElementById('adm-user').value.trim();
+  const p = document.getElementById('adm-pass').value;
+  const err = document.getElementById('adm-err');
+  if (u === 'admin' && p === 'admin123') {
+    err.textContent = '';
+    renderDashboard();
+    show('s-admin');
+  } else {
+    err.textContent = 'Invalid username or password. Please try again.';
+  }
+}
+
+function adminLogout() {
+  document.getElementById('adm-user').value = '';
+  document.getElementById('adm-pass').value = '';
+  show('s-login');
+}
+
+function renderDashboard() {
+  const rs = localResults;
+  const total = rs.length;
+  const passed = rs.filter(r => r.status === 'Pass').length;
+  const failed = total - passed;
+  const avg = total ? Math.round(rs.reduce((a, r) => a + r.pct, 0) / total) : 0;
+  const top = total ? Math.max(...rs.map(r => r.score)) : 0;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat"><div class="stat-lbl">Total candidates</div><div class="stat-val blue">${total}</div></div>
+    <div class="stat"><div class="stat-lbl">Passed</div><div class="stat-val green">${passed}</div></div>
+    <div class="stat"><div class="stat-lbl">Failed</div><div class="stat-val red">${failed}</div></div>
+    <div class="stat"><div class="stat-lbl">Average score</div><div class="stat-val">${total ? avg + '%' : '—'}</div></div>
+    <div class="stat"><div class="stat-lbl">Top score</div><div class="stat-val">${total ? top + '/30' : '—'}</div></div>`;
+
+  const tbody = document.getElementById('res-tbody');
+  const tbl = document.getElementById('res-table');
+  const empty = document.getElementById('empty-state');
+
+  if (!total) { tbl.style.display = 'none'; empty.style.display = 'block'; return; }
+  empty.style.display = 'none'; tbl.style.display = 'table';
+
+  tbody.innerHTML = rs.slice().reverse().map(r => `<tr>
+    <td style="font-weight:600">${r.name}</td>
+    <td style="color:#64748B">${r.sid}</td>
+    <td>${r.score}/30</td>
+    <td>${r.pct}%</td>
+    <td>${r.time}</td>
+    <td><span class="badge ${r.status === 'Pass' ? 'badge-pass' : 'badge-fail'}">${r.status}</span></td>
+    <td style="color:#64748B;font-size:12px">${r.date}</td>
+  </tr>`).join('');
+}
+
+function clearAll() {
+  if (!confirm('This will permanently delete all results from this device. Continue?')) return;
+  localResults = [];
+  try { localStorage.removeItem('aiq_r'); } catch(e) {}
+  renderDashboard();
+}
+
+function exportCSV() {
+  if (!localResults.length) { alert('No results to export.'); return; }
+  const hdr = 'Name,Student ID,Score,Percentage,Time Taken,Status,Submitted\n';
+  const rows = localResults.map(r => `"${r.name}","${r.sid}",${r.score}/30,${r.pct}%,${r.time},${r.status},"${r.date}"`).join('\n');
+  const blob = new Blob([hdr + rows], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'assessment_results.csv'; a.click();
+}
+</script>
+</body>
+</html>
